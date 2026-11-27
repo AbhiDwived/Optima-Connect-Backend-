@@ -1,0 +1,12 @@
+{
+  "cSpell.words": ["bkash", "Coursefaculty", "Mirexa", "Tacademic"],
+  "files.exclude": {
+    "**/.claude": true
+  },
+  "files.watcherExclude": {
+    "**/.claude/**": true
+  },
+  "search.exclude": {
+    "**/.claude": true
+  }
+}

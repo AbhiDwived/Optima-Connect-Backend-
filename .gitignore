@@ -1,0 +1,36 @@
+node_modules
+dist
+.env
+.env.*
+.vercel
+coverage
+
+# Temporary FUSE files
+.fuse_hidden*
+
+
+# Sensitive/runtime data — must never be committed
+logs/
+invoices/
+labels/
+hdfc/config.json
+src/app/modules/payment/hdfc/config.json
+src/app/modules/payment/hdfc/privateKey.pem
+src/app/modules/payment/hdfc/publicKey.pem
+*.pem
+*.key
+*.cert
+*.crt
+client_secret*.json
+*credentials*.json
+token*.json
+scripts/*.log
+/database_backup/
+*.archive.gz
+
+# OS / editor junk
+.DS_Store
+**/.DS_Store
+
+# Claude agent worktrees & temp data
+.claude/
