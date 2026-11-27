@@ -484,7 +484,7 @@ const sendOrderPlacedNotifications = async (orderInput: { _id?: unknown; id?: st
 							user: sellerUser._id.toString(),
 							type: 'order_update',
 							message: `🎉 New Order #${order._id ? String(order._id).slice(-6) : 'N/A'} - ${item.name} (Qty: ${item.quantity}) - ₹${item.price * item.quantity} from ${order.shippingDetails?.fullName || 'Customer'}`,
-							link: '/dashboard/seller/orders'
+							link: '/dashboard/admin/orders'
 						});
 					}
 				}
@@ -1880,7 +1880,7 @@ const cancelOrderInDb = async (orderId: string, userId: string): Promise<{ order
 
 	if (order.paymentMethod !== 'cod' && refundAmount > 0) {
 
-		order.adminPaymentStatus = cancelledSellerEmails.size === 1 ? 'refund_pending_seller' : 'refund_pending';
+		order.adminPaymentStatus = 'refund_pending';
 		order.refundDetails = { amount: refundAmount, method: 'ORIGINAL_PAYMENT' };
 	}
 

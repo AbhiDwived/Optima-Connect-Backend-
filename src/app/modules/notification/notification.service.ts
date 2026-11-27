@@ -28,7 +28,7 @@ export const NotificationService = {
 			user: user._id,
 			type: 'commission_update',
 			message,
-			link: '/dashboard/seller',
+			link: '/dashboard/admin',
 			triggeredBy: user._id, // The seller this notification is about, not the admin who made the change
 			metadata: {
 				oldPercentage,

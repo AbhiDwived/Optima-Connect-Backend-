@@ -1,5 +1,7 @@
 
 import { Types } from "mongoose";
+import { getStoreSeller } from '../seller/seller.store';
+import { User } from "../user/user.model";
 import { TProduct } from "./product.interface";
 import Product from "./product.model";
 import Category from "../category/category.model";
@@ -91,6 +93,17 @@ const createProductIntoDb = async (productData: Partial<TProduct>, callerRole?: 
 	}
 
 	const sanitizedData: ProductPayload = { ...productData };
+
+	if (callerRole === 'admin') {
+		// Single-vendor store: every product an admin creates belongs to the store profile.
+		const store = await getStoreSeller();
+		if (store) {
+			const storeUser = await User.findOne({ email: store.userEmail }).select('_id phone');
+			sanitizedData.sellerEmail = store.userEmail;
+			sanitizedData.sellerName = store.brand?.name || sanitizedData.sellerName;
+			if (storeUser) (sanitizedData as Record<string, unknown>).sellerId = storeUser._id;
+		}
+	}
 
 	if (callerRole !== 'admin') {
 		delete sanitizedData.status;

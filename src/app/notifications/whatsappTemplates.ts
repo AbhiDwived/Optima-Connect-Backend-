@@ -94,7 +94,7 @@ const renderWhatsappTemplate = (templateId: string, variables: Record<string, st
           variables.status,
           variables.message,
         ],
-        buttonParams: [`${SITE_URL}/dashboard/seller`],
+        buttonParams: [`${SITE_URL}/dashboard/admin`],
       };
 
     case 'withdrawal_update':

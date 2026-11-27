@@ -1,5 +1,6 @@
 
 import { Request, Response } from 'express';
+import { getStoreSeller } from './seller.store';
 import httpStatus from 'http-status';
 import catchAsync from '../../utils/catchAsync';
 import sendResponse from '../../utils/sendResponse';
@@ -121,6 +122,14 @@ export const createSellerProfile = catchAsync(async (req: Request, res: Response
  *    with streaming proxy URLs to drastically reduce payload bandwidth.
  * Response: 200 OK or 404 Not Found.
  */
+export const getStoreProfile = catchAsync(async (_req: Request, res: Response) => {
+	const seller = await getStoreSeller();
+	if (!seller) {
+		return res.status(404).json({ success: false, message: 'Store profile not set up yet' });
+	}
+	res.status(200).json({ success: true, data: seller });
+});
+
 export const getSellerByEmail = catchAsync(async (req: Request, res: Response) => {
 	const { email } = req.params;
 
@@ -589,7 +598,7 @@ export const syncVerificationStatus = catchAsync(async (req: Request, res: Respo
  * Response: 200 OK with registration boolean, pickup location nickname, and warehouse address.
  */
 export const getPickupLocationStatus = catchAsync(async (req: Request, res: Response) => {
-	const seller = await Seller.findOne({ userEmail: req.user?.email });
+	const seller = req.user?.role === 'admin' ? await getStoreSeller() : await Seller.findOne({ userEmail: req.user?.email });
 	if (!seller) {
 		throw new AppError(httpStatus.NOT_FOUND, 'Seller profile not found');
 	}
@@ -614,7 +623,7 @@ export const getPickupLocationStatus = catchAsync(async (req: Request, res: Resp
  * Response: 200 OK with the generated or retrieved Shiprocket pickup location nickname.
  */
 export const syncPickupLocation = catchAsync(async (req: Request, res: Response) => {
-	const seller = await Seller.findOne({ userEmail: req.user?.email });
+	const seller = req.user?.role === 'admin' ? await getStoreSeller() : await Seller.findOne({ userEmail: req.user?.email });
 	if (!seller) {
 		throw new AppError(httpStatus.NOT_FOUND, 'Seller profile not found');
 	}
@@ -722,6 +731,7 @@ export const toggleBlockSeller = catchAsync(async (req: Request, res: Response) 
 });
 
 export const SellerController = {
+	getStoreProfile,
 	createSellerProfile,
 	updateSellerProfile,
 	getSellerByEmail,

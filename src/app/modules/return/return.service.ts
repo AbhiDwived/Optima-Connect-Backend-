@@ -273,7 +273,7 @@ export const ReturnRefundService = {
         user: sellerUser._id.toString(),
         type: 'rma_update',
         message: `A return request has been filed for one of your orders`,
-        link: '/dashboard/seller/orders'
+        link: '/dashboard/admin/orders'
       });
     }
 
@@ -637,7 +637,7 @@ export const ReturnRefundService = {
           user: sellerUser._id.toString(),
           type: 'rma_update',
           message: 'A returned item has arrived - quality check needed',
-          link: '/dashboard/seller/return'
+          link: '/dashboard/admin/return'
         });
       }
     }

@@ -30,6 +30,8 @@ router.put('/update-profile/:email', authenticate, sellerAdminMiddleware, Seller
  *              Supports `?compact=true` for lightweight rendering with edge caching headers.
  * Access / Role: Public / Unauthenticated.
  */
+router.get('/store-profile', SellerController.getStoreProfile);
+
 router.get('/profile/:email', SellerController.getSellerByEmail);
 
 /**
