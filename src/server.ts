@@ -16,9 +16,6 @@ if ((process.env.NODE_APP_INSTANCE ?? '0') === '0') {
   require('./app/cron/lowStockAlertJob');
   require('./app/cron/stockAlertJob');
   require('./app/cron/priceDropAlertJob');
-  require('./app/cron/cartAbandonmentJob');
-  require('./app/cron/reviewRequestJob');
-  require('./app/cron/paymentVerificationJob');
 }
 
 let server: Server;

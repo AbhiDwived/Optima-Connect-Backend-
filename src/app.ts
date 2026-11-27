@@ -15,8 +15,6 @@ import notFound from './app/middlewares/notFound';
 import router from './app/routes';
 import config from './app/config'; 
 import './app/config/passport'; 
-import { startMonthlyTaxReportJob } from './app/cron/monthlyTaxReport';
-import { startShiprocketTrackingSyncJob } from './app/cron/shiprocketTrackingSync';
 import { startCatalogIntegrityJob } from './app/cron/catalogIntegrityJob';
 import { startDbBackupJob } from './app/cron/dbBackupJob';
 
@@ -171,8 +169,6 @@ if (openapiSpec && config.NODE_ENV !== 'production') {
 
 if ((process.env.NODE_APP_INSTANCE ?? '0') === '0') {
   if (config.NODE_ENV === 'production') {
-    startMonthlyTaxReportJob();
-    startShiprocketTrackingSyncJob();
     startCatalogIntegrityJob();
   }
   if (process.env.DB_BACKUP_ENABLED === "true") startDbBackupJob();
