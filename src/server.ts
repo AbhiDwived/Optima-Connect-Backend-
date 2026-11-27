@@ -5,7 +5,6 @@ import config from './app/config';
 import { Server } from 'http'
 import { seedGSTRates } from './app/modules/tax/gst.seed';
 import { seedHSNCodes } from './app/modules/hsn/hsn.seed';
-import { seedDiwaliCoupon } from './app/modules/coupon/coupon.seed';
 import { ensureProductIndex } from './app/elasticsearch/product.index';
 import { ensureCategoryIndex } from './app/elasticsearch/category.index';
 import { ensureSellerIndex } from './app/elasticsearch/seller.index';
@@ -34,7 +33,6 @@ async function connectDB() {
     try {
       await seedGSTRates();
       await seedHSNCodes();
-      await seedDiwaliCoupon();
     } catch  {
       logger.info('GST rates, HSN codes, or Diwali coupon already seeded or error occurred');
     }
