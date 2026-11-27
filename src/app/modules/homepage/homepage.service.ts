@@ -41,15 +41,15 @@ export const HomepageService = {
       BannerService.getActiveBanners().catch(() => []),
       CategoryService.getCategoriesWithProducts().catch(() => ({ data: [] })),
       BrandService.getBrandsWithProducts().catch(() => ({ data: [] })),
-      ProductService.getNewArrivals(7, true).catch(() => []),
-      ProductService.getFeaturedProducts(7, true).catch(() => []),
+      ProductService.getNewArrivals(12, true).catch(() => []),
+      ProductService.getFeaturedProducts(12, true).catch(() => []),
       SellerService.getAllSellers({ compact: 'true', limit: 5 }).catch(() => []),
       BlogService.getPublishedBlogSummaries(undefined, 1, 4).catch(() => ({ blogs: [] })),
       Promise.all(
         showcaseSlugs.map(async (slug) => {
           try {
             const [productsResult, facets] = await Promise.all([
-              ProductService.getProductsByCategoryPage(slug, 1, 7, 'price_desc'),
+              ProductService.getProductsByCategoryPage(slug, 1, 12, 'price_desc'),
               ProductService.getCategoryFacets(slug),
             ]);
             return {
@@ -112,7 +112,7 @@ export const HomepageService = {
       brands: rawBrands,
       newArrivals,
       featuredProducts,
-      bestsellers: (featuredProducts || []).slice(0, 7),
+      bestsellers: (featuredProducts || []).slice(0, 12),
       topSellers: formattedTopSellers,
       latestBlogs: blogs,
       categoryShowcases: showcasesData,
