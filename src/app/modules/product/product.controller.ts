@@ -50,7 +50,8 @@ const getProductsByCategory = catchAsync(async (req: Request, res: Response) => 
 	if (wantsPagination) {
 		const page = Math.max(1, Number(req.query.page) || 1);
 		const limit = Math.min(60, Math.max(1, Number(req.query.limit) || 30));
-		const result = await ProductService.getProductsByCategoryPage(category, page, limit);
+		const sort = req.query.sort === 'price_desc' ? 'price_desc' : 'default';
+		const result = await ProductService.getProductsByCategoryPage(category, page, limit, sort);
 		res.set('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=600');
 		return sendResponse(res, {
 			statusCode: httpStatus.OK,

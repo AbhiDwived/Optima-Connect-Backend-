@@ -49,7 +49,7 @@ export const HomepageService = {
         showcaseSlugs.map(async (slug) => {
           try {
             const [productsResult, facets] = await Promise.all([
-              ProductService.getProductsByCategoryPage(slug, 1, 7),
+              ProductService.getProductsByCategoryPage(slug, 1, 7, 'price_desc'),
               ProductService.getCategoryFacets(slug),
             ]);
             return {

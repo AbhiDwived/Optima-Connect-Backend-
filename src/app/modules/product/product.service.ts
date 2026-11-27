@@ -329,10 +329,11 @@ const getProductsByCategoryPage = async (
 	category: string,
 	page: number = 1,
 	limit: number = 30,
+	sort: 'default' | 'price_desc' = 'default',
 ) => {
 	const safePage = Math.max(1, page);
 	const safeLimit = Math.min(60, Math.max(1, limit));
-	const cacheKey = `products:category:${category.toLowerCase()}:p${safePage}:l${safeLimit}`;
+	const cacheKey = `products:category:${category.toLowerCase()}:p${safePage}:l${safeLimit}:${sort}`;
 	const cached = memoryCache.get<{ products: any[]; total: number; page: number; limit: number }>(cacheKey);
 	if (cached) return cached;
 
@@ -357,7 +358,7 @@ const getProductsByCategoryPage = async (
 
 	const products = await Product.find(query)
 		.select(PRODUCT_CARD_FIELDS)
-		.sort({ discountPercentage: -1, createdAt: -1, _id: 1 })
+		.sort(sort === 'price_desc' ? { finalPrice: -1, price: -1, _id: 1 } : { discountPercentage: -1, createdAt: -1, _id: 1 })
 		.skip((safePage - 1) * safeLimit)
 		.limit(safeLimit)
 		.lean();
