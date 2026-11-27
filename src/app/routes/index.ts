@@ -40,38 +40,8 @@ import { InquiryRoutes } from "../modules/inquiry/inquiry.route";
 import { QuotationRoutes } from "../modules/quotation/quotation.route";
 import { ContactRoutes } from "../modules/contact/contact.route";
 import { BlogRoutes } from "../modules/blog/blog.route";
-import { SeoPhaseRoutes } from "../modules/marketing/seoPhase/seoPhase.route";
-import { SeoTaskRoutes } from "../modules/marketing/seoTask/seoTask.route";
-import { MarketingOverviewRoutes } from "../modules/marketing/overview/overview.route";
-import { KeywordRoutes } from "../modules/marketing/keyword/keyword.route";
-import { TrafficRoutes } from "../modules/marketing/traffic/traffic.route";
-import { BacklinkRoutes } from "../modules/marketing/backlink/backlink.route";
-import { ReportRoutes as MarketingReportRoutes } from "../modules/marketing/report/report.route";
-import { ActivityLogRoutes } from "../modules/marketing/activityLog/activityLog.route";
-import { TechnicalSeoRoutes } from "../modules/marketing/technicalSeo/technicalSeo.route";
-import { LocalSeoRoutes } from "../modules/marketing/localSeo/localSeo.route";
-import { MarketplaceSeoRoutes } from "../modules/marketing/marketplaceSeo/marketplaceSeo.route";
-import { GeoAiRoutes } from "../modules/marketing/geoAi/geoAi.route";
-import { CompetitorRoutes } from "../modules/marketing/competitor/competitor.route";
-import { ContentItemRoutes } from "../modules/marketing/contentItem/contentItem.route";
-import { LeadRoutes } from "../modules/marketing/lead/lead.route";
 import { EventLogRoutes } from "../modules/marketing/eventLog/eventLog.route";
-import { CampaignRoutes } from "../modules/marketing/campaign/campaign.route";
-import { CustomerJourneyRoutes } from "../modules/marketing/customerJourney/customerJourney.route";
-import { AttributionRoutes } from "../modules/marketing/attribution/attribution.route";
-import { ProductPerformanceRoutes } from "../modules/marketing/productPerformance/productPerformance.route";
-import { MarketplaceAnalyticsRoutes } from "../modules/marketing/marketplaceAnalytics/marketplaceAnalytics.route";
-import { RevenueAnalyticsRoutes } from "../modules/marketing/revenueAnalytics/revenueAnalytics.route";
-import { NotificationRoutes as MarketingNotificationRoutes } from "../modules/marketing/notification/notification.route";
-import { AutomationRoutes } from "../modules/marketing/automation/automation.route";
-import { AiAssistantRoutes } from "../modules/marketing/aiAssistant/aiAssistant.route";
-import { SegmentationRoutes } from "../modules/marketing/segmentation/segmentation.route";
-import { ExecutiveRoutes } from "../modules/marketing/executive/executive.route";
-import { SystemHealthRoutes } from "../modules/marketing/systemHealth/systemHealth.route";
-import { IntegrationRoutes } from "../modules/marketing/integration/integration.route";
 import { PageContentRoutes } from "../modules/marketing/pageContent/pageContent.route";
-import { BackupRoutes } from "../modules/marketing/backup/backup.route";
-import { SearchRoutes } from "../modules/marketing/search/search.route";
 import { HomepageRoutes } from "../modules/homepage/homepage.route";
 import { ElasticsearchRoutes } from "../modules/elasticsearch/elasticsearch.route";
 
@@ -240,128 +210,8 @@ const moduleRoutes = [
     route: BlogRoutes
   },
   {
-    path: "/marketing/seo-phases",
-    route: SeoPhaseRoutes
-  },
-  {
-    path: "/marketing/seo-tasks",
-    route: SeoTaskRoutes
-  },
-  {
-    path: "/marketing/overview",
-    route: MarketingOverviewRoutes
-  },
-  {
-    path: "/marketing/keywords",
-    route: KeywordRoutes
-  },
-  {
-    path: "/marketing/traffic",
-    route: TrafficRoutes
-  },
-  {
-    path: "/marketing/backlinks",
-    route: BacklinkRoutes
-  },
-  {
-    path: "/marketing/reports",
-    route: MarketingReportRoutes
-  },
-  {
-    path: "/marketing/activity",
-    route: ActivityLogRoutes
-  },
-  {
-    path: "/marketing/technical-seo",
-    route: TechnicalSeoRoutes
-  },
-  {
-    path: "/marketing/local-seo",
-    route: LocalSeoRoutes
-  },
-  {
-    path: "/marketing/marketplace-seo",
-    route: MarketplaceSeoRoutes
-  },
-  {
-    path: "/marketing/geo-ai",
-    route: GeoAiRoutes
-  },
-  {
-    path: "/marketing/competitors",
-    route: CompetitorRoutes
-  },
-  {
-    path: "/marketing/content",
-    route: ContentItemRoutes
-  },
-  {
-    path: "/marketing/leads",
-    route: LeadRoutes
-  },
-  {
     path: "/marketing/events",
     route: EventLogRoutes
-  },
-  {
-    path: "/marketing/campaigns",
-    route: CampaignRoutes
-  },
-  {
-    path: "/marketing/customer-journey",
-    route: CustomerJourneyRoutes
-  },
-  {
-    path: "/marketing/attribution",
-    route: AttributionRoutes
-  },
-  {
-    path: "/marketing/product-performance",
-    route: ProductPerformanceRoutes
-  },
-  {
-    path: "/marketing/marketplace-analytics",
-    route: MarketplaceAnalyticsRoutes
-  },
-  {
-    path: "/marketing/revenue",
-    route: RevenueAnalyticsRoutes
-  },
-  {
-    path: "/marketing/notifications",
-    route: MarketingNotificationRoutes
-  },
-  {
-    path: "/marketing/automation",
-    route: AutomationRoutes
-  },
-  {
-    path: "/marketing/ai-assistant",
-    route: AiAssistantRoutes
-  },
-  {
-    path: "/marketing/segments",
-    route: SegmentationRoutes
-  },
-  {
-    path: "/marketing/executive",
-    route: ExecutiveRoutes
-  },
-  {
-    path: "/marketing/system-health",
-    route: SystemHealthRoutes
-  },
-  {
-    path: "/marketing/settings",
-    route: IntegrationRoutes
-  },
-  {
-    path: "/marketing/backup",
-    route: BackupRoutes
-  },
-  {
-    path: "/marketing/search",
-    route: SearchRoutes
   },
   {
     path: "/marketing/page-content",
