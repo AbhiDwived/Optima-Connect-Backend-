@@ -383,7 +383,7 @@ const getMenuProductsForMain = async (mainSlug: string) => {
 		status: 'active',
 		isDeleted: { $ne: true },
 	})
-		.select({ name: 1, urlSlug: 1, finalPrice: 1, price: 1, isPriceOnRequest: 1, category: 1, productImages: { $slice: 1 } })
+		.select({ name: 1, brand: 1, urlSlug: 1, finalPrice: 1, price: 1, isPriceOnRequest: 1, category: 1, productImages: { $slice: 1 } })
 		.sort({ finalPrice: -1, price: -1, _id: 1 })
 		.lean<any[]>();
 
@@ -394,6 +394,7 @@ const getMenuProductsForMain = async (mainSlug: string) => {
 		(grouped[slug] ||= []).push({
 			_id: p._id,
 			name: p.name,
+			brand: p.brand,
 			urlSlug: p.urlSlug,
 			finalPrice: p.finalPrice,
 			price: p.price,
