@@ -1,0 +1,203 @@
+{
+ "from": "Other Power Tools",
+ "newSubs": [
+  {
+   "name": "Rotary & Demolition Hammers",
+   "main": "Power Tools"
+  },
+  {
+   "name": "Impact Wrenches",
+   "main": "Power Tools"
+  },
+  {
+   "name": "Welding Machines",
+   "main": "Power Tools"
+  },
+  {
+   "name": "Paint Sprayers & Mixers",
+   "main": "Power Tools"
+  },
+  {
+   "name": "Concrete Vibrators",
+   "main": "Power Tools"
+  },
+  {
+   "name": "Heat Guns",
+   "main": "Power Tools"
+  }
+ ],
+ "moves": [
+  [
+   "69fa37545c382d83266e4c87",
+   "Rotary & Demolition Hammers"
+  ],
+  [
+   "69fa3754aa2eff5e0a866349",
+   "Angle Grinders"
+  ],
+  [
+   "69fa37543dfe13825a2809fd",
+   "Angle Grinders"
+  ],
+  [
+   "69fa3754265fc201ddd6f8b1",
+   "Rotary & Demolition Hammers"
+  ],
+  [
+   "69fa375402d6ff180acc5248",
+   "Angle Grinders"
+  ],
+  [
+   "69fa375474b1db8d7cb2f3b3",
+   "Concrete Vibrators"
+  ],
+  [
+   "69fa37545cd163374fe163a4",
+   "Cutters & Saws"
+  ],
+  [
+   "69fa3754880b2d30ed33a5cf",
+   "Angle Grinders"
+  ],
+  [
+   "69fa375439651c2294067551",
+   "Drill Machines"
+  ],
+  [
+   "69fa37547a5c72ad378c7221",
+   "Rotary & Demolition Hammers"
+  ],
+  [
+   "69fa37544dbc8ee7ec792bf0",
+   "Pressure Washers"
+  ],
+  [
+   "69fa3754ddce6d3627af1fc6",
+   "Cutters & Saws"
+  ],
+  [
+   "69fa37542358b7b9c0211ac6",
+   "Routers & Trimmers"
+  ],
+  [
+   "69fa3754ed966405e5bdcb77",
+   "Cutters & Saws"
+  ],
+  [
+   "69fa375409f8aacd1417a2b1",
+   "Cutters & Saws"
+  ],
+  [
+   "69fa375451029358fa670d39",
+   "Laser Distance Meters"
+  ],
+  [
+   "69fa37546ea5eba888ae7e92",
+   "Vacuum Cleaners"
+  ],
+  [
+   "69fa3754a947465cf389ea09",
+   "Heat Guns"
+  ],
+  [
+   "69fa37548467edb100facb4b",
+   "Cutters & Saws"
+  ],
+  [
+   "69fa3754dc161974f4efd4f3",
+   "Angle Grinders"
+  ],
+  [
+   "69fa3754a6702a815fa99dc2",
+   "Concrete Vibrators"
+  ],
+  [
+   "69fa3754fa9d5af787a750ff",
+   "Air Blowers"
+  ],
+  [
+   "69fa3754b369971ec6346631",
+   "Rotary & Demolition Hammers"
+  ],
+  [
+   "69fa3754a6df15312e5ca92a",
+   "Angle Grinders"
+  ],
+  [
+   "69fa3754d569cc0b8944ea89",
+   "Paint Sprayers & Mixers"
+  ],
+  [
+   "69fa37546aceda2ec724ff03",
+   "Pressure Washers"
+  ],
+  [
+   "69fa37542e3f83b21226e8d0",
+   "Drill Machines"
+  ],
+  [
+   "69fa3754347ec66df419c232",
+   "Cutters & Saws"
+  ],
+  [
+   "69fa37544244ab0c9eb81c0b",
+   "Vacuum Cleaners"
+  ],
+  [
+   "6aca988160ff15d25cbe54ca",
+   "Impact Wrenches"
+  ],
+  [
+   "6aca988183c0d65af3d39b28",
+   "Welding Machines"
+  ],
+  [
+   "6aca98810f872814fce584e4",
+   "Impact Wrenches"
+  ],
+  [
+   "6aca98810b9663c8e4294482",
+   "Welding Machines"
+  ],
+  [
+   "6aca9881f41ff488280d22da",
+   "Welding Machines"
+  ],
+  [
+   "6aca9881441d0ede156e41ae",
+   "Impact Wrenches"
+  ],
+  [
+   "6aca98812d0f2ca32a1c6f72",
+   "Impact Wrenches"
+  ],
+  [
+   "6aca9881b92077e074863e6e",
+   "Impact Wrenches"
+  ],
+  [
+   "6aca9881db98876afa91bebc",
+   "Cutters & Saws"
+  ],
+  [
+   "6aca9882828d3ef0cea09deb",
+   "Paint Sprayers & Mixers"
+  ],
+  [
+   "6aca9882ec24d5b02fafb143",
+   "Paint Sprayers & Mixers"
+  ],
+  [
+   "6aca9882f8a76fd8700276c8",
+   "Paint Sprayers & Mixers"
+  ],
+  [
+   "6aca98825ab07b98ae7a7299",
+   "Drill Machines"
+  ],
+  [
+   "6aca9882a896f7678e4a0f7c",
+   "Impact Wrenches"
+  ]
+ ]
+}
