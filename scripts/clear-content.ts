@@ -5,14 +5,15 @@
  *
  *   npx ts-node scripts/clear-content.ts            # dry run: shows counts only
  *   npx ts-node scripts/clear-content.ts --apply    # deletes
+ *   add --banners to also delete the banners imported from IndustryGuru
  */
 import dotenv from 'dotenv';
 import path from 'path';
 dotenv.config({ path: path.resolve(__dirname, '../.env') });
 import mongoose from 'mongoose';
 
-const COLLECTIONS = ['blogs', 'pagecontents'];
 const APPLY = process.argv.includes('--apply');
+const COLLECTIONS = process.argv.includes('--banners') ? ['blogs', 'pagecontents', 'banners'] : ['blogs', 'pagecontents'];
 
 async function main() {
   const conn = await mongoose.createConnection(process.env.DATABASE_URL as string).asPromise();
