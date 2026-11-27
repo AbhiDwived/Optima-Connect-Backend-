@@ -175,7 +175,7 @@ if ((process.env.NODE_APP_INSTANCE ?? '0') === '0') {
     startShiprocketTrackingSyncJob();
     startCatalogIntegrityJob();
   }
-  startDbBackupJob();
+  if (process.env.DB_BACKUP_ENABLED === "true") startDbBackupJob();
 }
 
 app.get('/', (req: Request, res: Response) => {
