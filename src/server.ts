@@ -30,6 +30,14 @@ async function connectDB() {
     await mongoose.connect(config.database_url as string);
     logger.info('✅ MongoDB connected successfully');
 
+    // Homepage category menu: build product lists in the background, refresh every 25 minutes
+    import('./app/modules/product/product.service')
+      .then(({ warmMenuProducts }) => {
+        warmMenuProducts().catch(() => undefined);
+        setInterval(() => warmMenuProducts().catch(() => undefined), 25 * 60 * 1000);
+      })
+      .catch(() => undefined);
+
     try {
       await seedGSTRates();
       await seedHSNCodes();

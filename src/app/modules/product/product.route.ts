@@ -150,6 +150,8 @@ router.get('/category/:category/facets', ProductController.getCategoryFacets);
  * GET /api/v1/product/category/:category
  * Public category catalog endpoint supporting cursor/page pagination and lightweight card projections.
  */
+router.get('/menu/:mainSlug', ProductController.getMenuProducts);
+
 router.get('/category/:category', ProductController.getProductsByCategory);
 
 /**

@@ -363,6 +363,57 @@ const resolveCategoryNames = async (category: string): Promise<string[]> => {
 	return names;
 };
 
+/**
+ * Light product lists for the homepage category menu: every active product of every
+ * sub-category under one main category, highest price first, grouped by sub-category slug.
+ * One request per main category; cached for 30 minutes.
+ */
+const getMenuProductsForMain = async (mainSlug: string) => {
+	const key = `menu:products:${mainSlug.toLowerCase()}`;
+	const cached = memoryCache.get<Record<string, any[]>>(key);
+	if (cached) return cached;
+
+	const main = await Category.findOne({ slug: mainSlug.toLowerCase() }).select('_id').lean<any>();
+	if (!main) return {};
+	const subs = await Category.find({ parentCategory: main._id }).select('name slug').lean<any[]>();
+	const slugByName = new Map(subs.map((c) => [c.name, c.slug]));
+
+	const products = await Product.find({
+		category: { $in: subs.map((c) => c.name) },
+		status: 'active',
+		isDeleted: { $ne: true },
+	})
+		.select({ name: 1, urlSlug: 1, finalPrice: 1, price: 1, isPriceOnRequest: 1, category: 1, productImages: { $slice: 1 } })
+		.sort({ finalPrice: -1, price: -1, _id: 1 })
+		.lean<any[]>();
+
+	const grouped: Record<string, any[]> = {};
+	for (const p of products) {
+		const slug = slugByName.get(p.category);
+		if (!slug) continue;
+		(grouped[slug] ||= []).push({
+			_id: p._id,
+			name: p.name,
+			urlSlug: p.urlSlug,
+			finalPrice: p.finalPrice,
+			price: p.price,
+			isPriceOnRequest: p.isPriceOnRequest,
+			image: Array.isArray(p.productImages) ? p.productImages[0] : undefined,
+		});
+	}
+	memoryCache.set(key, grouped, 1800);
+	return grouped;
+};
+
+/** Pre-builds the menu product lists for every main category so the first hover is instant. */
+export const warmMenuProducts = async () => {
+	const mains = await Category.find({ isMainCategory: true }).select('slug').lean<any[]>();
+	for (const m of mains) {
+		memoryCache.delete(`menu:products:${m.slug}`);
+		await getMenuProductsForMain(m.slug).catch(() => undefined);
+	}
+};
+
 const getProductsByCategoryPage = async (
 	category: string,
 	page: number = 1,
@@ -2353,6 +2404,7 @@ export const ProductService = {
 	getProductBySlug,
 	getProductsByCategory,
 	getProductsByCategoryPage,
+	getMenuProductsForMain,
 	getCategoryFacets,
 	getProductByCategorySlug,
 	getFilteredProducts,

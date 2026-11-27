@@ -43,6 +43,12 @@ const createProduct = catchAsync(async (req: Request, res: Response) => {
  * Supports paginated card requests with CDN edge caching headers (`Cache-Control: s-maxage=300`)
  * or full non-paginated arrays for backward compatibility.
  */
+const getMenuProducts = catchAsync(async (req: Request, res: Response) => {
+	const data = await ProductService.getMenuProductsForMain(String(req.params.mainSlug || ''));
+	res.set('Cache-Control', 'public, max-age=300, s-maxage=600, stale-while-revalidate=1800');
+	sendResponse(res, { statusCode: httpStatus.OK, success: true, message: 'Menu products retrieved', data });
+});
+
 const getProductsByCategory = catchAsync(async (req: Request, res: Response) => {
 	const { category } = req.params;
 	const wantsPagination = req.query.page !== undefined || req.query.limit !== undefined || req.query.compact === 'true';
@@ -840,6 +846,7 @@ const getProductsForMerchantFeed = catchAsync(async (req: Request, res: Response
 });
 
 export const ProductController = {
+	getMenuProducts,
 	createProduct,
 	getProductBySlug,
 	getProductsByCategory,
