@@ -4,6 +4,7 @@ import logger from './logger';
 
 export const submitToIndexNow = async (urls: string[]) => {
   if (!urls || urls.length === 0) return;
+  if (process.env.ALLOW_INDEXING !== "true") return; // search indexing switched off
 
   const domainUrl = config.domain_url || 'https://www.optimaconnect.in';
   let host = 'www.optimaconnect.in';
