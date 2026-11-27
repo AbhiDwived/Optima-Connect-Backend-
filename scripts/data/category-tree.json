@@ -1,0 +1,25 @@
+{
+  "mains": [
+    {"name": "Electrical Test & Measurement", "slug": "electrical-test-measurement", "subs": ["Multimeter","Clamp Meter","Insulation Tester","Test Probes & Leads","Panel Meter & Controller","Component Testing","Electrical Tester","Network and Cable Tester","Earth Resistance Tester","Battery Testers","Power Analyzer","Hipot Tester","Calibrator"]},
+    {"name": "Electronics Lab Instruments", "slug": "electronics-lab-instruments", "subs": ["Oscilloscope","Power Supply","Function Generator","DC Electronic Load Tester","Spectrum Analyzer","Microscope and Magnifier","ESD Supplies","Ionizer"]},
+    {"name": "Industrial & Environment Meters", "slug": "industrial-environment-meters", "subs": ["Temperature Meter","Automotive Diagnostic Meters","Environment Tester","Sound Meter & Lux Meter","Distance & Leveling Instruments","Thermal Imager","DFT Coating Thickness, Colorimeter, & Gloss Meter","Tachometer","Water Testing Meters","Thickness gages","Force Gage","Borescope","Torque Tester","Durometer"]},
+    {"name": "Precision Measuring Tools", "slug": "precision-measuring-tools", "subs": ["Vernier Caliper","Precision Micrometer","Measuring & Marking Tools","Depth Gauge","Pin Gauge Set","Protractors","Dial Indicator","Spirit Levels and Inclinometers","Bore Gauge","Pitch & Radius Gauge","Magnetic Stand","Digital Indicator","Depth Micrometer","Inspection Mirror","Welding gauge","Feeler Gauges"]},
+    {"name": "Soldering & Rework", "slug": "soldering-rework", "subs": ["Soldering Bits","Soldering Iron","Soldering Station","Soldering Accessories","Solder Pot","Fume Extractors","Soldering Spares","Precision Tweezer","Soldering Elements","Solder Paste (Flux)","Hot Air Gun","Solder Wire","Kapton Tape"]},
+    {"name": "Hand Tools", "slug": "hand-tools", "subs": ["Sockets","Pliers, Cutters & Strippers","Screwdriver","Crimping Tools","Wrenches & Torque Tools","Impact Socket","Allen Key","Knives and Blades","Tool Kit","Tool Storage & Organizer","Hammer"]},
+    {"name": "Power Tools & Accessories", "slug": "power-tools-accessories", "subs": ["Electrical Screwdriver Bits","Electrical Screwdriver","Power Tools","Drill Machines","Drilling Bits","Holesaw","Power Grinders","Cutting Blades & Accessories","Glue Guns and Adhesives","Power Cutters","Abrasives","Rotary Tool","Sander Polisher","Bosch Spare Parts","Routers & Trimmers","Planer"]},
+    {"name": "Cleaning, Air & Pneumatics", "slug": "cleaning-air-pneumatics", "subs": ["Pneumatic Tools","Pressure washer","Vacuum Cleaner","Car & Bike Care","Hydraulics and Pneumatics","Air Blowers","Industrial Lubrication"]},
+    {"name": "Electrical Connectors & Wiring", "slug": "electrical-connectors-wiring", "subs": ["Heat Shrink Sleeves","Connectors","Wire Connectors","Power Extension","Terminals","Cable Ties","Heavy Duty Multi Pin Connectors","Cable Management","Cable Glands","Polyamide Rigid Flexible Conduits","Industrial Tape Dispensers","Electrical"]},
+    {"name": "Networking & Cables", "slug": "networking-cables", "subs": ["Networking & AV Cables","Network and Telecom Tools"]},
+    {"name": "Electronics, Kits & Components", "slug": "electronics-kits-components", "subs": ["DIY Learning & Robot Kits","Drone Kit","Electronics","Battery","AC Axial Fan"]}
+  ],
+  "merge": {
+    "Spanner & Wrench": "Wrenches & Torque Tools",
+    "Outside Micrometer": "Precision Micrometer",
+    "Pressure Washer Accessories": "Pressure washer",
+    "Networking and A/V Connectors": "Networking & AV Cables",
+    "Computer Cables and Connectors": "Networking & AV Cables",
+    "Rulers": "Measuring & Marking Tools",
+    "Leads and connectors": "Test Probes & Leads"
+  },
+  "delete": ["Nut Driver", "Accessories", "AV Cables"]
+}

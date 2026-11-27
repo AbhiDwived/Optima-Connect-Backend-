@@ -325,6 +325,28 @@ const resolveCategoryName = async (category: string): Promise<string> => {
  * Enforces safe boundary limits (page >= 1, limit <= 60) and applies secondary sorting
  * by discount percentage and creation date to feature top deals and fresh catalog items.
  */
+/**
+ * Category names a listing should include: a main category expands to all of its
+ * sub-categories; any other category resolves to its own name.
+ */
+const resolveCategoryNames = async (category: string): Promise<string[]> => {
+	const lower = category.toLowerCase().trim();
+	const cacheKey = `category:names:${lower}`;
+	const cached = memoryCache.get<string[]>(cacheKey);
+	if (cached) return cached;
+	const doc = await Category.findOne({ slug: lower }).select('_id name isMainCategory').lean<any>();
+	let names: string[];
+	if (doc?.isMainCategory) {
+		const children = await Category.find({ parentCategory: doc._id }).select('name').lean<any[]>();
+		names = children.map((c) => c.name);
+		if (names.length === 0) names = [doc.name];
+	} else {
+		names = [await resolveCategoryName(category)];
+	}
+	memoryCache.set(cacheKey, names, 600);
+	return names;
+};
+
 const getProductsByCategoryPage = async (
 	category: string,
 	page: number = 1,
@@ -337,11 +359,12 @@ const getProductsByCategoryPage = async (
 	const cached = memoryCache.get<{ products: any[]; total: number; page: number; limit: number }>(cacheKey);
 	if (cached) return cached;
 
-	const categoryName = await resolveCategoryName(category);
+	const categoryNames = await resolveCategoryNames(category);
+	const categoryName = categoryNames[0];
 
 	// Try exact category match first for compound index { category: 1, status: 1, discountPercentage: -1, createdAt: -1, _id: 1 }
 	let query: any = {
-		category: categoryName,
+		category: categoryNames.length > 1 ? { $in: categoryNames } : categoryName,
 		status: 'active',
 		isDeleted: { $ne: true },
 	};
@@ -377,11 +400,13 @@ const getCategoryFacets = async (category: string) => {
 	const cached = memoryCache.get<{ brands: Array<{ name: string; count: number }> }>(cacheKey);
 	if (cached) return cached;
 
-	const categoryName = await resolveCategoryName(category);
+	const categoryNames = await resolveCategoryNames(category);
 	const brands = await Product.aggregate([
 		{
 			$match: {
-				category: { $regex: new RegExp(`^${categoryName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i') },
+				category: categoryNames.length > 1
+					? { $in: categoryNames }
+					: { $regex: new RegExp(`^${categoryNames[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i') },
 				status: 'active',
 				isDeleted: { $ne: true },
 				brand: { $type: 'string', $ne: '' },

@@ -49,6 +49,18 @@ const getCategoriesWithProducts = catchAsync(async (req: Request, res: Response)
 	});
 });
 
+// Two-level category tree (main categories with their sub-categories) for menus
+const getCategoryTree = catchAsync(async (_req: Request, res: Response) => {
+	const tree = await CategoryService.getCategoryTree();
+	res.set('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=600');
+	sendResponse(res, {
+		statusCode: httpStatus.OK,
+		success: true,
+		message: 'Category tree retrieved successfully',
+		data: tree,
+	});
+});
+
 // Retrieves a single category by its unique URL slug with CDN caching headers
 const getCategoryBySlug = catchAsync(async (req: Request, res: Response) => {
 	const { slug } = req.params;
@@ -128,6 +140,7 @@ export const CategoryController = {
 	createCategory,
 	getAllCategories,
 	getCategoriesWithProducts,
+	getCategoryTree,
 	getCategoryBySlug,
 	getCategoryById,
 	getMyCategoriesAsSeller,

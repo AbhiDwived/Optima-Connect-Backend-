@@ -21,6 +21,8 @@ router.get('/', CategoryController.getAllCategories);
 // Retrieves categories having active products with CDN caching headers. Public route.
 router.get('/with-products', CategoryController.getCategoriesWithProducts);
 
+router.get('/tree', CategoryController.getCategoryTree);
+
 // Retrieves categories created by the currently authenticated seller. Seller or admin only.
 router.get('/my-categories', authenticate, sellerAdminMiddleware, CategoryController.getMyCategoriesAsSeller);
 

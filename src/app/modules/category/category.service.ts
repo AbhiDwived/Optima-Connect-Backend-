@@ -39,7 +39,7 @@ const getCategoriesWithProducts = async (page?: number, limit?: number) => {
 	if (cached) return cached;
 
 	const categories = await Category.find({ status: { $ne: 'inactive' } })
-		.select('_id name slug image bannerImage description isFeatured status updatedAt')
+		.select('_id name slug image bannerImage description isFeatured status updatedAt isMainCategory parentCategory')
 		.sort({ name: 1 })
 		.lean();
 
@@ -106,12 +106,53 @@ const getCategoriesWithProducts = async (page?: number, limit?: number) => {
 };
 
 // Retrieves a single category by its URL slug with populated creator details
+/**
+ * Two-level category tree for menus: main categories with their sub-categories
+ * (only sub-categories that have live products). productCount on a main is the sum of its subs.
+ */
+const getCategoryTree = async () => {
+	const cacheKey = 'categories:tree';
+	const cached = memoryCache.get<any>(cacheKey);
+	if (cached) return cached;
+
+	const [mains, withProducts] = await Promise.all([
+		Category.find({ isMainCategory: true, status: { $ne: 'inactive' } })
+			.select('_id name slug image bannerImage description isFeatured')
+			.sort({ name: 1 })
+			.lean(),
+		getCategoriesWithProducts(),
+	]);
+	const subs: any[] = Array.isArray(withProducts?.data) ? withProducts.data : [];
+
+	const tree = mains
+		.map((m: any) => {
+			const children = subs
+				.filter((c) => c.parentCategory && String(c.parentCategory) === String(m._id))
+				.sort((a, b) => (b.productCount || 0) - (a.productCount || 0))
+				.map((c) => ({ _id: c._id, name: c.name, slug: c.slug, image: c.image || c.bannerImage, productCount: c.productCount }));
+			const productCount = children.reduce((sum, c) => sum + (c.productCount || 0), 0);
+			return { ...m, image: m.image || m.bannerImage || children[0]?.image, productCount, children };
+		})
+		.filter((m) => m.children.length > 0);
+
+	memoryCache.set(cacheKey, tree, 300);
+	return tree;
+};
+
 const getCategoryBySlug = async (slug: string) => {
 	const cacheKey = `category:slug:${slug.toLowerCase()}`;
 	const cached = memoryCache.get<any>(cacheKey);
 	if (cached) return cached;
 
-	const result = await Category.findOne({ slug }).populate('createdBy', 'name email role').lean();
+	const result: any = await Category.findOne({ slug }).populate('createdBy', 'name email role').lean();
+	if (result?.isMainCategory) {
+		result.children = await Category.find({ parentCategory: result._id, status: { $ne: 'inactive' } })
+			.select('_id name slug image bannerImage')
+			.sort({ name: 1 })
+			.lean();
+	} else if (result?.parentCategory) {
+		result.parent = await Category.findById(result.parentCategory).select('_id name slug').lean();
+	}
 	if (result) memoryCache.set(cacheKey, result, 600);
 	return result;
 };
@@ -183,6 +224,7 @@ export const CategoryService = {
 	createCategory,
 	getAllCategories,
 	getCategoriesWithProducts,
+	getCategoryTree,
 	getCategoryBySlug,
 	getCategoryById,
 	getCategoriesBySeller,

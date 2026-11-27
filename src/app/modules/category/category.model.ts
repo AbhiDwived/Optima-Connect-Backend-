@@ -16,6 +16,8 @@ const categorySchema = new Schema<TCategory>(
 		status: { type: String, enum: ['active', 'inactive'], default: 'active' },
 		hsnCode: { type: String, trim: true },
 		gstRate: { type: Number, min: 0, max: 100 },
+		isMainCategory: { type: Boolean, default: false },
+		parentCategory: { type: Schema.Types.ObjectId, ref: 'Category', default: null },
 		createdBy: { type: Schema.Types.ObjectId, ref: 'User' },
 		updatedBy: { type: Schema.Types.ObjectId, ref: 'User' }
 	},
@@ -35,6 +37,7 @@ categorySchema.pre('validate', function (next) {
 categorySchema.index({ hsnCode: 1 });
 categorySchema.index({ status: 1, isFeatured: 1 });
 categorySchema.index({ status: 1, name: 1 });
+categorySchema.index({ parentCategory: 1 });
 
 // Synchronizes the newly created category with the Elasticsearch search index
 categorySchema.post('save', function (doc) {
