@@ -20,12 +20,12 @@ export const HomepageService = {
 
     // Default showcase category slugs rendered on homepage
     const showcaseSlugs = [
-      'multimeter',
-      'clamp-meter',
       'thermal-imager',
-      'electrical-tester',
-      'crimping-tools',
-      'bosch-spare-parts',
+      'spectrum-analyzer',
+      'dc-electronic-load-tester',
+      'oscilloscope',
+      'soldering-station',
+      'thickness-gages',
     ];
 
     const [
