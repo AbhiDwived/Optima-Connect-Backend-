@@ -76,6 +76,9 @@ const productSchema = new Schema<TProduct>(
 		purchasePrice: { type: Number, min: 0, default: 0, select: false },
 		stockQuantity: { type: Number, required: true, min: 0, default: 0 },
 		category: { type: String, required: true, trim: true },
+		// Two-level catalog: main category and sub-category names, kept in sync from `category`
+		mainCategory: { type: String, trim: true, default: '' },
+		subcategory: { type: String, trim: true, default: '' },
 		brand: { type: String, trim: true },
 		materials: { type: String, trim: true },
 
@@ -218,6 +221,7 @@ productSchema.index({ status: 1 });
 productSchema.index({ price: 1 });
 productSchema.index({ createdAt: -1 });
 productSchema.index({ sellerId: 1 });
+productSchema.index({ mainCategory: 1, status: 1 });
 productSchema.index({ sellerEmail: 1 }); 
 productSchema.index({ isFeatured: 1 });
 productSchema.index({ isNewArrival: 1 });

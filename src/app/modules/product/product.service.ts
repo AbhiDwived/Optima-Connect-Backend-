@@ -86,6 +86,21 @@ async function getLiveRatingStats(productId: Types.ObjectId | string): Promise<{
  * 5. Instant SEO Ping: Dispatches an asynchronous IndexNow ping to alert search engines (Bing, Yandex).
  * 6. Multi-Party Notification: Sends receipt confirmation to the merchant and pending review alerts to admin.
  */
+/** Fills mainCategory/subcategory on a product payload from its `category` (a sub-category or main category name). */
+const applyCategoryHierarchy = async (data: Record<string, any>) => {
+	if (!data || typeof data.category !== 'string' || !data.category.trim()) return;
+	const cat = await Category.findOne({ name: data.category.trim() }).select('name isMainCategory parentCategory').lean<any>();
+	if (!cat) return;
+	if (cat.isMainCategory) {
+		data.mainCategory = cat.name;
+		data.subcategory = '';
+	} else if (cat.parentCategory) {
+		const parent = await Category.findById(cat.parentCategory).select('name').lean<any>();
+		data.mainCategory = parent?.name || '';
+		data.subcategory = cat.name;
+	}
+};
+
 const createProductIntoDb = async (productData: Partial<TProduct>, callerRole?: string, callerEmail?: string) => {
 
 	if (!productData || typeof productData !== 'object') {
@@ -154,6 +169,7 @@ const createProductIntoDb = async (productData: Partial<TProduct>, callerRole?: 
 		delete typedData.subSlug;
 	}
 
+	await applyCategoryHierarchy(typedData);
 	const newProduct = new Product(typedData);
 	try {
 		await newProduct.save();
@@ -1110,6 +1126,7 @@ const updateProductIntoDb = async (id: string, updateData: Partial<TProduct>, ca
 			}
 		}
 
+		await applyCategoryHierarchy(sanitizedData as Record<string, any>);
 		const updatedProduct = await Product.findByIdAndUpdate(id, sanitizedData, { new: true }).lean().exec();
 		if (!updatedProduct) {
 			throw new Error("Product not found");

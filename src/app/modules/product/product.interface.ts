@@ -37,6 +37,8 @@ export type TProduct = {
 	stockQuantity: number;
 	/** Category identifier or slug matching the category hierarchy */
 	category: string;
+	mainCategory?: string;
+	subcategory?: string;
 	/** Manufacturing or distribution brand name */
 	brand?: string;
 	/** Core constituent materials (e.g., 'Cast Iron', 'Stainless Steel 316') */
