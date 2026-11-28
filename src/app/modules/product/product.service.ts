@@ -565,20 +565,23 @@ const getAllProductsFromDb = async (page: number = 1, limit: number = 30, search
 				{ slug: rawCategory.toLowerCase() },
 				{ name: { $regex: new RegExp(`^${rawCategory.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i') } }
 			]
-		}).select('name').lean();
-		resolvedCategoryName = categoryDoc?.name || rawCategory;
-		const escapedResolved = resolvedCategoryName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-		const escapedRaw = rawCategory.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
-		if (escapedResolved.toLowerCase() === escapedRaw.toLowerCase()) {
-			matchQuery.category = { $regex: new RegExp(`^${escapedResolved}$`, 'i') };
+		}).select('name slug isMainCategory').lean<any>();
+		const catName: string = categoryDoc?.name || rawCategory;
+		resolvedCategoryName = catName;
+		// A main category has no products of its own: list the products of all its sub-categories.
+		const subNames = categoryDoc?.isMainCategory ? await resolveCategoryNames(categoryDoc.slug || rawCategory) : [];
+		if (subNames.length > 0) {
+			matchQuery.category = { $in: subNames };
 		} else {
-			matchQuery.category = {
-				$in: [
-					new RegExp(`^${escapedResolved}$`, 'i'),
-					new RegExp(`^${escapedRaw}$`, 'i')
-				]
-			};
+			const escapedResolved = catName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+			const escapedRaw = rawCategory.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+			if (escapedResolved.toLowerCase() === escapedRaw.toLowerCase()) {
+				matchQuery.category = { $regex: new RegExp(`^${escapedResolved}$`, 'i') };
+			} else {
+				matchQuery.category = {
+					$in: [new RegExp(`^${escapedResolved}$`, 'i'), new RegExp(`^${escapedRaw}$`, 'i')],
+				};
+			}
 		}
 	}
 
