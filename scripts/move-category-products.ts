@@ -19,7 +19,7 @@ const APPLY = process.argv.includes('--apply');
 const file = process.argv.find((a) => a.endsWith('.json'));
 if (!file) throw new Error('Pass the data file, e.g. data/other-power-tools-moves.json');
 const spec = JSON.parse(fs.readFileSync(path.resolve(__dirname, file), 'utf8')) as {
-  from: string;
+  from: string | null;
   newSubs: { name: string; main: string }[];
   moves: [string, string][];
 };
@@ -61,6 +61,11 @@ async function main() {
   }
   for (const [k, v] of counts) console.log(`move ${v} -> ${k}`);
 
+  if (!spec.from) {
+    await conn.close();
+    console.log(APPLY ? '\nDone. Type rs in the backend terminal.' : '\nDry run finished.');
+    return;
+  }
   const left = APPLY ? await products.countDocuments({ category: spec.from }) : (await products.countDocuments({ category: spec.from })) - spec.moves.length;
   if (left > 0) console.log(`\n${left} products still in "${spec.from}"; not deleting it.`);
   else {

@@ -1,0 +1,115 @@
+{
+ "from": null,
+ "newSubs": [
+  {
+   "name": "Height Gauges",
+   "main": "Measuring Tools"
+  }
+ ],
+ "moves": [
+  [
+   "688bcdc3f4cf71b3785d809e",
+   "Cable Glands"
+  ],
+  [
+   "688bc79ff4cf71b3785d7d1e",
+   "Cable Glands"
+  ],
+  [
+   "6a9be828044302dcb15bc906",
+   "Cable Ties"
+  ],
+  [
+   "6a9be7389ec0885ee8172bbb",
+   "Sockets"
+  ],
+  [
+   "6a9be73826e054f7da606be1",
+   "Sockets"
+  ],
+  [
+   "6a9be738b7ea804923743ae4",
+   "Sockets"
+  ],
+  [
+   "6a9be765875b8c47e54b13e4",
+   "Screwdriver Bits"
+  ],
+  [
+   "6a9be73778c5882fd5920086",
+   "Sockets"
+  ],
+  [
+   "6a9be7381563bb7bc53ab0c6",
+   "Sockets"
+  ],
+  [
+   "6a9be776495b7d4e545a54b0",
+   "Cable Ties"
+  ],
+  [
+   "6a9be66d6c60df12bf9d6da5",
+   "Height Gauges"
+  ],
+  [
+   "6a9be67120807edbebd343b5",
+   "Height Gauges"
+  ],
+  [
+   "6a9be66da2fb9f3265e11a32",
+   "Height Gauges"
+  ],
+  [
+   "6a9be673d514e89d6beffe1c",
+   "Height Gauges"
+  ],
+  [
+   "6a9be676c0a3899a020b8126",
+   "Height Gauges"
+  ],
+  [
+   "6a9be7157bd7587c47f87287",
+   "Sockets"
+  ],
+  [
+   "6a9be6673ec4e04ed830b00c",
+   "Bore Gauges"
+  ],
+  [
+   "6a9be6616db2dee8cfeb1e6b",
+   "Vernier Calipers"
+  ],
+  [
+   "6a9be668a462efd7fee4bf26",
+   "Height Gauges"
+  ],
+  [
+   "6a9be667974f2bb38bcfcf0d",
+   "Bore Gauges"
+  ],
+  [
+   "6a9be667bd810281cdc6a531",
+   "Bore Gauges"
+  ],
+  [
+   "6a9be6695580ecbd755aa9b9",
+   "Vernier Calipers"
+  ],
+  [
+   "6a9be4f61955d803a9d0e290",
+   "Thermal Cameras"
+  ],
+  [
+   "688bb9f3f4cf71b3785d72c9",
+   "Conduits"
+  ],
+  [
+   "68985a3ff4cf71b3785e1a00",
+   "Conduits"
+  ],
+  [
+   "688bab8df4cf71b3785d6c85",
+   "Conduits"
+  ]
+ ]
+}
