@@ -422,7 +422,7 @@ const getProductsByCategoryPage = async (
 	sort: 'default' | 'price_desc' = 'default',
 ) => {
 	const safePage = Math.max(1, page);
-	const safeLimit = Math.min(60, Math.max(1, limit));
+	const safeLimit = Math.min(100, Math.max(1, limit));
 	const cacheKey = `products:category:${category.toLowerCase()}:p${safePage}:l${safeLimit}:${sort}`;
 	const cached = memoryCache.get<{ products: any[]; total: number; page: number; limit: number }>(cacheKey);
 	if (cached) return cached;
@@ -484,6 +484,80 @@ const getCategoryFacets = async (category: string) => {
 		{ $sort: { count: -1, name: 1 } },
 	]);
 	const result = { brands: brands.map(({ name, count }) => ({ name, count })) };
+	memoryCache.set(cacheKey, result, 300);
+	return result;
+};
+
+const escRe = (v: string) => v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** Mongo match for the storefront listing filters (category, brand, price, stock, featured, new). */
+const buildListingMatch = async (filters: ProductListFilters, skip: { category?: boolean; brand?: boolean } = {}) => {
+	const match: Record<string, unknown> = { status: 'active', isDeleted: { $ne: true } };
+	if (filters.category && !skip.category) {
+		const raw = String(filters.category).trim();
+		const doc = await Category.findOne({
+			$or: [{ slug: raw.toLowerCase() }, { name: { $regex: new RegExp(`^${escRe(raw)}$`, 'i') } }],
+		}).select('name slug isMainCategory').lean<any>();
+		const names = doc?.isMainCategory ? await resolveCategoryNames(doc.slug) : [doc?.name || raw];
+		match.category = { $in: names.map((n: string) => new RegExp(`^${escRe(n)}$`, 'i')) };
+	}
+	if (filters.brand && !skip.brand) {
+		const raw = String(filters.brand).split(',').map((b) => b.trim()).filter(Boolean);
+		if (raw.length) {
+			const docs = await Brand.find({
+				$or: [{ slug: { $in: raw.map((b) => b.toLowerCase()) } }, { name: { $in: raw.map((b) => new RegExp(`^${escRe(b)}$`, 'i')) } }],
+			}).select('name slug').lean<any[]>();
+			const names = new Set<string>(raw);
+			docs.forEach((d) => d.name && names.add(d.name));
+			match.brand = { $in: [...names].map((n) => new RegExp(`^${escRe(n)}$`, 'i')) };
+		}
+	}
+	const minP = filters.minPrice !== undefined && filters.minPrice !== '' ? Number(filters.minPrice) : NaN;
+	const maxP = filters.maxPrice !== undefined && filters.maxPrice !== '' ? Number(filters.maxPrice) : NaN;
+	if (Number.isFinite(minP) || Number.isFinite(maxP)) {
+		const range: { $gte?: number; $lte?: number } = {};
+		if (Number.isFinite(minP)) range.$gte = minP;
+		if (Number.isFinite(maxP)) range.$lte = maxP;
+		match.finalPrice = range;
+	}
+	const truthy = (v: unknown) => v === true || v === 'true' || v === '1';
+	if (truthy(filters.inStock)) match.stockQuantity = { $gt: 0 };
+	if (truthy(filters.featured)) match.isFeatured = true;
+	if (truthy(filters.newArrival)) match.isNewArrival = true;
+	if (filters.searchTerm) {
+		const r = { $regex: escRe(String(filters.searchTerm)), $options: 'i' };
+		match.$or = [{ name: r }, { brand: r }, { category: r }];
+	}
+	return match;
+};
+
+/**
+ * Counts for the listing sidebar: brands (with every filter except brand) and sub-categories
+ * (with every filter except category), so each list only offers choices that return products.
+ */
+const getListingFacets = async (filters: ProductListFilters) => {
+	const cacheKey = `facets:listing:${JSON.stringify(filters)}`;
+	const cached = memoryCache.get<any>(cacheKey);
+	if (cached) return cached;
+	const [brandMatch, categoryMatch] = await Promise.all([
+		buildListingMatch(filters, { brand: true }),
+		buildListingMatch(filters, { category: true }),
+	]);
+	const [brands, categories] = await Promise.all([
+		Product.aggregate([
+			{ $match: { ...brandMatch, brand: { $type: 'string', $ne: '' } } },
+			{ $group: { _id: { $toLower: { $trim: { input: '$brand' } } }, name: { $first: '$brand' }, count: { $sum: 1 } } },
+			{ $sort: { count: -1, name: 1 } },
+		]),
+		Product.aggregate([
+			{ $match: categoryMatch },
+			{ $group: { _id: '$category', count: { $sum: 1 } } },
+		]),
+	]);
+	const result = {
+		brands: brands.map(({ name, count }: any) => ({ name: String(name).trim(), count })),
+		categories: categories.filter((c: any) => c._id).map((c: any) => ({ name: c._id, count: c.count })),
+	};
 	memoryCache.set(cacheKey, result, 300);
 	return result;
 };
@@ -651,15 +725,23 @@ const getAllProductsFromDb = async (page: number = 1, limit: number = 30, search
 
 	if (filters.seller) matchQuery.sellerName = { $regex: filters.seller, $options: 'i' };
 	if (filters.sellerEmail) matchQuery.sellerEmail = { $regex: new RegExp(`^${String(filters.sellerEmail).trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i') };
-	if (filters.minPrice !== undefined || filters.maxPrice !== undefined) {
-		matchQuery.price = {};
-		if (filters.minPrice !== undefined) matchQuery.price.$gte = Number(filters.minPrice);
-		if (filters.maxPrice !== undefined) matchQuery.price.$lte = Number(filters.maxPrice);
+	// Price filter uses the selling price shown on the cards (finalPrice).
+	const minP = filters.minPrice !== undefined && filters.minPrice !== '' ? Number(filters.minPrice) : NaN;
+	const maxP = filters.maxPrice !== undefined && filters.maxPrice !== '' ? Number(filters.maxPrice) : NaN;
+	if (Number.isFinite(minP) || Number.isFinite(maxP)) {
+		const range: { $gte?: number; $lte?: number } = {};
+		if (Number.isFinite(minP)) range.$gte = minP;
+		if (Number.isFinite(maxP)) range.$lte = maxP;
+		matchQuery.finalPrice = range;
 	}
+	const truthy = (v: unknown) => v === true || v === 'true' || v === '1';
+	if (truthy(filters.inStock)) matchQuery.stockQuantity = { $gt: 0 };
+	if (truthy(filters.featured)) matchQuery.isFeatured = true;
+	if (truthy(filters.newArrival)) matchQuery.isNewArrival = true;
 
 	const sortSpecs: Record<string, Record<string, 1 | -1>> = {
-		'price-asc': { price: 1, _id: 1 },
-		'price-desc': { price: -1, _id: 1 },
+		'price-asc': { finalPrice: 1, _id: 1 },
+		'price-desc': { finalPrice: -1, _id: 1 },
 		'newest': { createdAt: -1, _id: 1 },
 		'name-asc': { name: 1, _id: 1 },
 		'discount-desc': { discountPercentage: -1, createdAt: -1, _id: 1 }
@@ -2410,6 +2492,7 @@ export const ProductService = {
 	getProductsByCategoryPage,
 	getMenuProductsForMain,
 	getCategoryFacets,
+	getListingFacets,
 	getProductByCategorySlug,
 	getFilteredProducts,
 	getAllProductsFromDb,

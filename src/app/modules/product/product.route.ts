@@ -145,6 +145,7 @@ router.get('/url-slug/:urlSlug', ProductController.getProductsByUrlSlug);
  * Computes available faceted navigation options (sub-categories, brands, price ranges) for a category.
  */
 router.get('/category/:category/facets', ProductController.getCategoryFacets);
+router.get('/listing-facets', ProductController.getListingFacets);
 
 /**
  * GET /api/v1/product/category/:category

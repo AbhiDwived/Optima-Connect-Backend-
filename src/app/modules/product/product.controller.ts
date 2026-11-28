@@ -55,7 +55,7 @@ const getProductsByCategory = catchAsync(async (req: Request, res: Response) => 
 
 	if (wantsPagination) {
 		const page = Math.max(1, Number(req.query.page) || 1);
-		const limit = Math.min(60, Math.max(1, Number(req.query.limit) || 30));
+		const limit = Math.min(100, Math.max(1, Number(req.query.limit) || 30));
 		const sort = req.query.sort === 'price_desc' ? 'price_desc' : 'default';
 		const result = await ProductService.getProductsByCategoryPage(category, page, limit, sort);
 		res.set('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=600');
@@ -87,6 +87,16 @@ const getProductsByCategory = catchAsync(async (req: Request, res: Response) => 
  * Computes available faceted navigation options (brands, sub-slugs, price ranges)
  * for a specific category with edge caching enabled.
  */
+const getListingFacets = catchAsync(async (req: Request, res: Response) => {
+	const q = req.query;
+	const filters: Record<string, unknown> = {};
+	for (const k of ['category', 'brand', 'minPrice', 'maxPrice', 'inStock', 'featured', 'newArrival', 'searchTerm']) {
+		if (typeof q[k] === 'string' && q[k] !== '') filters[k] = q[k];
+	}
+	const result = await ProductService.getListingFacets(filters);
+	sendResponse(res, { statusCode: httpStatus.OK, success: true, message: 'Listing facets retrieved', data: result });
+});
+
 const getCategoryFacets = catchAsync(async (req: Request, res: Response) => {
 	const result = await ProductService.getCategoryFacets(req.params.category);
 	res.set('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=600');
@@ -154,6 +164,9 @@ const getAllProducts = catchAsync(async (req: Request, res: Response) => {
 		minPrice: req.query.minPrice,
 		maxPrice: req.query.maxPrice,
 		sort: req.query.sort,
+		inStock: req.query.inStock,
+		featured: req.query.featured,
+		newArrival: req.query.newArrival,
 		compact: req.query.compact === 'true'
 	};
 
@@ -851,6 +864,7 @@ export const ProductController = {
 	getProductBySlug,
 	getProductsByCategory,
 	getCategoryFacets,
+	getListingFacets,
 	getProductByCategorySlug,
 	getFilteredProducts,
 	getAllProducts,
