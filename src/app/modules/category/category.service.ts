@@ -51,13 +51,16 @@ const getCategoriesWithProducts = async (page?: number, limit?: number) => {
 				$or: [{ price: { $gt: 0 } }, { isPriceOnRequest: true }],
 			} 
 		},
-		{ $group: { _id: { $toLower: { $trim: { input: '$category' } } }, count: { $sum: 1 } } },
+		{ $sort: { finalPrice: -1 } },
+		{ $group: { _id: { $toLower: { $trim: { input: '$category' } } }, count: { $sum: 1 }, sampleImage: { $first: { $arrayElemAt: ['$productImages', 0] } } } },
 	]);
 
 	const categoryCountsMap = new Map<string, number>();
+	const sampleImageMap = new Map<string, string>();
 	counts.forEach((c) => {
 		if (c._id) {
 			categoryCountsMap.set(c._id, c.count);
+			if (c.sampleImage) sampleImageMap.set(c._id, c.sampleImage);
 		}
 	});
 
@@ -66,7 +69,9 @@ const getCategoriesWithProducts = async (page?: number, limit?: number) => {
 			const nameKey = (c.name || '').trim().toLowerCase();
 			const slugKey = (c.slug || '').trim().toLowerCase();
 			const count = categoryCountsMap.get(nameKey) || categoryCountsMap.get(slugKey) || 0;
-			return { ...c, productCount: count };
+			// Categories without their own picture use their highest-priced product's photo
+			const fallback = sampleImageMap.get(nameKey) || sampleImageMap.get(slugKey);
+			return { ...c, image: c.image || c.bannerImage || fallback, productCount: count };
 		})
 		.filter((c) => c.productCount > 0);
 
