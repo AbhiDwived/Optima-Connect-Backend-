@@ -1,0 +1,359 @@
+{
+ "counts": {
+  "source": 4890,
+  "sourceLive": 4889,
+  "optima": 4889
+ },
+ "missingInSource": [],
+ "deletedInSource": [],
+ "mismatches": [],
+ "badMath": [
+  {
+   "id": "2cf22a51c812349941d57282",
+   "name": "CE2 Close End Cap Wire Connector",
+   "price": 0.45,
+   "finalPrice": 0.42,
+   "discountPrice": 0.42,
+   "pct": 5,
+   "igSame": true,
+   "issues": [
+    "pct 5 vs calc 6.7"
+   ]
+  },
+  {
+   "id": "68985a3ff4cf71b3785e1a00",
+   "name": "PA FR V0 POLYAMIDE FLEXIBLE CONDUIT",
+   "price": 5831,
+   "finalPrice": 4420.9,
+   "discountPrice": 4420.9,
+   "pct": 24.18,
+   "discount": 24.18,
+   "igSame": true,
+   "issues": [
+    "variant PRD-1763267656542-CLF9K-PA6-PG-09: discount math off (27344,24.18%,20731)",
+    "variant PRD-1763267656542-CLF9K-PA6-PG-36: discount math off (34913,24.18%,26470)",
+    "variant PRD-1763267656542-CLF9K-PA6-PG-48: discount math off (62439,24.18%,47340)"
+   ]
+  },
+  {
+   "id": "1d6302070f51be724f952f3b",
+   "name": "Nylon Crimp Closed End Caps Wire Connectors",
+   "price": 0.45,
+   "finalPrice": 0.42,
+   "discountPrice": 0.42,
+   "pct": 5,
+   "igSame": true,
+   "issues": [
+    "pct 5 vs calc 6.7"
+   ]
+  },
+  {
+   "id": "6a3df7623c742c2a41b6ece7",
+   "name": "Polymak Nylon Cable Tie - Black",
+   "price": 79,
+   "finalPrice": 59.88,
+   "discountPrice": 59.88,
+   "pct": 24.2,
+   "discount": 22.85,
+   "igSame": true,
+   "issues": [
+    "discount field 22.85 unclear"
+   ]
+  },
+  {
+   "id": "6a9be6f13525f9a8dc24e5f5",
+   "name": "TGK PH515  Electric Screwdriver- Semi Automatic",
+   "price": 5800,
+   "finalPrice": 3547.95,
+   "discountPrice": 3547.95,
+   "pct": 38.83,
+   "discount": 40.2,
+   "igSame": true,
+   "issues": [
+    "discount field 40.2 unclear"
+   ]
+  },
+  {
+   "id": "6a9be732a773a9bfdb06a792",
+   "name": "Dremel 8240- 5 Cordless Rotary Tool",
+   "price": 26500,
+   "finalPrice": 20925,
+   "discountPrice": 20925,
+   "pct": 21.04,
+   "discount": 22.72,
+   "igSame": true,
+   "issues": [
+    "discount field 22.72 unclear"
+   ]
+  },
+  {
+   "id": "6a9be60c7dfed7e9eedbf7b3",
+   "name": "FNIRSI HRM-10 Battery Voltage Internal Resistance Tester",
+   "price": 6800,
+   "finalPrice": 4277.07,
+   "discountPrice": 4277.07,
+   "pct": 37.1,
+   "discount": 38.36,
+   "igSame": true,
+   "issues": [
+    "discount field 38.36 unclear"
+   ]
+  },
+  {
+   "id": "6a9be5fc2133b4945e23939d",
+   "name": "Fluke 375 FC True-RMS AC/DC Clamp Meter",
+   "price": 54500,
+   "finalPrice": 50108.4,
+   "discountPrice": 50108.4,
+   "pct": 8.06,
+   "discount": 9.84,
+   "igSame": true,
+   "issues": [
+    "discount field 9.84 unclear"
+   ]
+  },
+  {
+   "id": "6a9be5fcd6091a780dedbc83",
+   "name": "Fluke 393 FC Solar Clamp Meter",
+   "price": 66000,
+   "finalPrice": 60254.7,
+   "discountPrice": 60254.7,
+   "pct": 8.71,
+   "discount": 9.84,
+   "igSame": true,
+   "issues": [
+    "discount field 9.84 unclear"
+   ]
+  },
+  {
+   "id": "6a9be60424686250e5052b32",
+   "name": "Hantek DSO2C10+  Oscilloscope, 100 Mhz 2 Channel",
+   "price": 25300,
+   "finalPrice": 18772.05,
+   "discountPrice": 18772.05,
+   "pct": 25.8,
+   "discount": 27.32,
+   "igSame": true,
+   "issues": [
+    "discount field 27.32 unclear"
+   ]
+  },
+  {
+   "id": "6a9be617287843dc2bafcb4e",
+   "name": "Fluke 369 True-rms Leakage Current Clamp Meter",
+   "price": 97999,
+   "finalPrice": 89572.95,
+   "discountPrice": 89572.95,
+   "pct": 8.6,
+   "discount": 9.84,
+   "igSame": true,
+   "issues": [
+    "discount field 9.84 unclear"
+   ]
+  },
+  {
+   "id": "6a9be57bc9f09f98be67167a",
+   "name": "UNI-T MSO5054HD 12-Bit 500MHz 4Ch Mixed Signal Oscilloscope",
+   "price": 450000,
+   "finalPrice": 321491.7,
+   "discountPrice": 321491.7,
+   "pct": 28.56,
+   "discount": 23.18,
+   "igSame": true,
+   "issues": [
+    "discount field 23.18 unclear"
+   ]
+  },
+  {
+   "id": "6a9be58c7b3d3179cadc6d3a",
+   "name": "UNI-T UT513C 5kV Insulation Resistance Tester, 5.00TΩ",
+   "price": 59950,
+   "finalPrice": 49922.4,
+   "discountPrice": 49922.4,
+   "pct": 16.73,
+   "discount": 18.12,
+   "igSame": true,
+   "issues": [
+    "discount field 18.12 unclear"
+   ]
+  },
+  {
+   "id": "6a9be5b3ebdcd355e77f9dcb",
+   "name": "UNI-T UPO6034LP – 350 MHz, 4-Channel, 12-bit Rack-Mount Oscilloscope",
+   "price": 1500000,
+   "finalPrice": 1053414.72,
+   "discountPrice": 1053414.72,
+   "pct": 29.77,
+   "discount": 24.49,
+   "igSame": true,
+   "issues": [
+    "discount field 24.49 unclear"
+   ]
+  },
+  {
+   "id": "6a9be5b1b390234c9e88d512",
+   "name": "OWON OWH67012-80 High Power Programmable Power Supply-  80V, 30A, 1200W",
+   "price": 105000,
+   "finalPrice": 89745,
+   "discountPrice": 89745,
+   "pct": 14.53,
+   "discount": 16.28,
+   "igSame": true,
+   "issues": [
+    "discount field 16.28 unclear"
+   ]
+  },
+  {
+   "id": "6a9be5d41585d7117023ef58",
+   "name": "Hantek 2D82Auto I  Handheld Oscilloscope",
+   "price": 41250,
+   "finalPrice": 35805,
+   "discountPrice": 35805,
+   "pct": 13.2,
+   "discount": 14.44,
+   "igSame": true,
+   "issues": [
+    "discount field 14.44 unclear"
+   ]
+  },
+  {
+   "id": "6a9be4ee7704fa396f20f416",
+   "name": "HTC Instruments 8251IN Insulation Tester- 10KV, 35TΩ",
+   "price": 81319,
+   "finalPrice": 56190,
+   "discountPrice": 56190,
+   "pct": 30.9,
+   "discount": 25.7,
+   "igSame": true,
+   "issues": [
+    "discount field 25.7 unclear"
+   ]
+  },
+  {
+   "id": "6a9be4ecf8a50356dca4c8eb",
+   "name": "Fluke 301A+ Clamp Meter",
+   "price": 6900,
+   "finalPrice": 5663.7,
+   "discountPrice": 5663.7,
+   "pct": 17.92,
+   "discount": 19.04,
+   "igSame": true,
+   "issues": [
+    "discount field 19.04 unclear"
+   ]
+  },
+  {
+   "id": "6a9be4ee0c2ba0a13acf0397",
+   "name": "Rishabh SPAR-SD00-0227 : USB Interface adapter for 601X DMM",
+   "price": 2100,
+   "finalPrice": 1813.5,
+   "discountPrice": 1813.5,
+   "pct": 13.64,
+   "discount": 15.36,
+   "igSame": true,
+   "issues": [
+    "discount field 15.36 unclear"
+   ]
+  },
+  {
+   "id": "6a9be4e8b4c3e3ffc21bbf22",
+   "name": "Linshang LS372 Portable Colorimeter-  4mm Aperture for Printing Industry",
+   "price": 26500,
+   "finalPrice": 20925,
+   "discountPrice": 20925,
+   "pct": 21.04,
+   "discount": 22.72,
+   "igSame": true,
+   "issues": [
+    "discount field 22.72 unclear"
+   ]
+  },
+  {
+   "id": "6a9be42b2038d1e908bb0d64",
+   "name": "Weller WT1012 Soldering Station Set, 95W with soldering iron WSP 80",
+   "price": 37500,
+   "finalPrice": 30220.35,
+   "discountPrice": 30220.35,
+   "pct": 19.41,
+   "discount": 20.88,
+   "igSame": true,
+   "issues": [
+    "discount field 20.88 unclear"
+   ]
+  },
+  {
+   "id": "6a9be44e7af1ff185dd8da06",
+   "name": "Bakon BK208 Titanium Soldering Pot-  4 X 4",
+   "price": 24200,
+   "finalPrice": 19334.7,
+   "discountPrice": 19334.7,
+   "pct": 20.1,
+   "discount": 21.8,
+   "igSame": true,
+   "issues": [
+    "discount field 21.8 unclear"
+   ]
+  },
+  {
+   "id": "6a9be4c2377a80177fe9839a",
+   "name": "MetroQ P4250 Oscilloscope Probe- 250 MHz 100X",
+   "price": 3050,
+   "finalPrice": 2785.35,
+   "discountPrice": 2785.35,
+   "pct": 8.68,
+   "discount": 9.84,
+   "igSame": true,
+   "issues": [
+    "discount field 9.84 unclear"
+   ]
+  },
+  {
+   "id": "6a9be32ed83549576c063279",
+   "name": "Weller ET A Soldering Tip Chisel  1.6 mm",
+   "price": 750,
+   "finalPrice": 632.4,
+   "discountPrice": 632.4,
+   "pct": 15.68,
+   "discount": 17.2,
+   "igSame": true,
+   "issues": [
+    "discount field 17.2 unclear"
+   ]
+  },
+  {
+   "id": "6a9be36338bc31d00bd01085",
+   "name": "Toni Soldering iron (240W STC 1266 DIP)",
+   "price": 999,
+   "finalPrice": 836.07,
+   "discountPrice": 836.07,
+   "pct": 16.31,
+   "discount": 18.12,
+   "igSame": true,
+   "issues": [
+    "discount field 18.12 unclear"
+   ]
+  },
+  {
+   "id": "688000000000000000000710",
+   "name": "GYS PBT 710 Professional Electronic Battery Tester with Integrated Printer (12V)",
+   "price": 24800,
+   "finalPrice": 17900.64,
+   "discountPrice": 17900.64,
+   "pct": 27.82,
+   "discount": 23.5,
+   "igSame": true,
+   "issues": [
+    "discount field 23.5 unclear"
+   ]
+  }
+ ],
+ "notInOptima": [],
+ "summary": {
+  "mismatchProducts": 0,
+  "fieldCount": {},
+  "badMath": 26,
+  "missingInSource": 0,
+  "deletedInSource": 0,
+  "notInOptima": 0
+ }
+}
